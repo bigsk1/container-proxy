@@ -59,9 +59,10 @@ class ContainerProxyManager {
   async handleProxyRequest(details) {
     await this.ready;
     const id = details.cookieStoreId;
-    if (this.storageError || this.invalidContainers.has(id)) return null; // guardRequest cancels before sending.
+    if (this.storageError || this.invalidContainers.has(id)) return undefined; // guardRequest cancels affected container requests.
     const proxy = this.containerProxies.get(id);
-    if (!proxy || !proxy.enabled) return null; // Respect Firefox's existing routing for unassigned contexts.
+    // Firefox preserves its existing proxy when the listener returns undefined.
+    if (!proxy || !proxy.enabled) return undefined;
     // A trailing null stops Firefox falling back to a browser-defined proxy/direct connection.
     return [this.config.proxyInfo(proxy, id), null];
   }

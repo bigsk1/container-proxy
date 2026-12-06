@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.2
+
+- Preserve Firefox’s existing proxy settings for requests without an enabled container assignment. Assigned routes keep their fail-closed behavior.
+- Require Firefox 153 or later on desktop.
+- Document how Firefox negotiates TLS for HTTPS proxy connections and how to use separate endpoints for distinct HTTP or HTTPS proxy accounts.
+- Update addons-linter to 10.17.0 and resolve its transitive cross-spawn dependency to 7.1.2. Both are development-only dependencies.
+
 ## 1.1.1
 
 - Remove vulnerable development dependencies by replacing web-ext with Mozilla’s addons-linter and JSZip. Preserve strict linting and the allowlisted release ZIP; update fast-uri and undici to patched versions.

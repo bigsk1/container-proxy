@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Container Proxy",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Assign HTTP, HTTPS and SOCKS proxies to Firefox containers, with local settings and no telemetry.",
   
   "permissions": [
@@ -51,7 +51,7 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "container-proxy@bigsk1.com",
-      "strict_min_version": "140.0",
+      "strict_min_version": "153.0",
       "data_collection_permissions": {
         "required": ["none"]
       }

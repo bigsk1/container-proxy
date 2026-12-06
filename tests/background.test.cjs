@@ -97,7 +97,7 @@ test("SOCKS types and remote DNS are correct; assigned routes have no direct fal
 test("unassigned, default, private and paused contexts respect browser routing", async () => {
   const { manager } = fixture({ [id]: proxy({ enabled: false }), "firefox-default": proxy() });
   for (const cookieStoreId of [id, "firefox-default", "firefox-private", "firefox-container-2", undefined]) {
-    assert.equal(await manager.handleProxyRequest({ cookieStoreId }), null);
+    assert.equal(await manager.handleProxyRequest({ cookieStoreId }), undefined);
     assert.deepEqual(plain(await manager.guardRequest({ cookieStoreId })), {});
   }
 });
@@ -107,6 +107,8 @@ test("storage failures and invalid saved routes block container requests and rem
   const f = fixture({}, { load });
   load.reject(new Error("Disk failed."));
   assert.deepEqual(plain(await f.manager.guardRequest({ cookieStoreId: id })), { cancel: true });
+  assert.equal(await f.manager.handleProxyRequest({ cookieStoreId: "firefox-default" }), undefined);
+  assert.deepEqual(plain(await f.manager.guardRequest({ cookieStoreId: "firefox-default" })), {});
   assert.equal((await f.message({ action: "getState" })).ok, false);
   assert.equal((await f.message({ action: "setProxy", containerId: id, proxyConfig: proxy() })).ok, false);
   const invalid = fixture({ [id]: proxy({ port: "8080junk" }) });

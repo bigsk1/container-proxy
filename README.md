@@ -2,7 +2,7 @@
 
 Assign a different HTTP, HTTPS, SOCKS5 or legacy SOCKS4 proxy to each Firefox container. Settings stay in your Firefox profile; the extension has no runtime dependencies, analytics or remote code.
 
-Version **1.1.1** requires **Firefox 140 or later on desktop**. The extension ID remains container-proxy@bigsk1.com, so an approved update can reuse your existing installation and settings.
+Version **1.1.2** requires **Firefox 153 or later on desktop**. The extension ID remains container-proxy@bigsk1.com, so an approved update can reuse your existing installation and settings.
 
 ## Install and use
 
@@ -29,7 +29,9 @@ You can edit or pause routes in either the popup or the settings page. Paused, u
 | SOCKS5 | No transport encryption provided by SOCKS itself | Remote DNS enabled for supported requests |
 | SOCKS4 | Legacy protocol, no transport encryption or password authentication | Local DNS; use SOCKS5 for remote DNS |
 
-HTTPS websites retain their own TLS protection when tunneled through a proxy. SOCKS5 is useful for remote DNS but is not encryption by itself. A proxy provider can observe metadata and any unencrypted traffic sent through it.
+Firefox automatically negotiates TLS 1.3 for the connection to an HTTPS proxy when the proxy and Firefox settings allow it. The extension leaves TLS version negotiation to Firefox. An HTTPS website negotiates its own TLS connection through the proxy tunnel. SOCKS5 is useful for remote DNS but is not encryption by itself. A proxy provider can observe metadata and any unencrypted traffic sent through it.
+
+Firefox can reuse cached HTTP or HTTPS proxy credentials across containers that use the same proxy hostname and port. If containers need distinct proxy accounts, assign each account a different proxy hostname or port supplied by your proxy provider.
 
 Enabled assignments return a proxy list ending with null, which [prevents Firefox’s fallback to a browser-defined proxy](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/proxy/onRequest). Invalid saved assignments are displayed as needing repair, and their container requests are blocked until repaired or removed. Storage read failures block intercepted container requests instead of treating them as unconfigured.
 
@@ -77,9 +79,9 @@ The development tools use addons-linter and JSZip directly because web-ext inclu
 
 For a temporary install, open about:debugging → **This Firefox** → **Load Temporary Add-on**, then select this directory’s manifest.json. This install disappears when Firefox closes.
 
-The build creates web-ext-artifacts/container_proxy-1.1.1.zip from an explicit source-file allowlist. Submit that archive as a new version of the existing AMO listing. A ZIP is an upload artifact; ordinary Firefox release installations require Mozilla’s signed XPI. See [RELEASE.md](RELEASE.md) for the manual checks and submission steps.
+The build creates `web-ext-artifacts/container_proxy-1.1.2.zip` from an explicit source-file allowlist. Submit that archive as a new version of the existing AMO listing. Ordinary Firefox release installations require Mozilla’s signed XPI. See [RELEASE.md](RELEASE.md) for the manual checks and submission steps.
 
-GitHub Actions runs tests, Mozilla lint, dependency audit and packaging on pushes and pull requests, using the latest Node 24 patch. Successful runs retain the submission ZIP for 30 days: open **Actions → Extension checks → a successful run → Artifacts** and download container_proxy-1.1.1.zip. The uploaded artifact is the submission ZIP itself. Submit it through the AMO developer dashboard for signing and publication. Dependabot checks development tools and pinned Actions weekly.
+GitHub Actions runs tests, Mozilla lint, dependency audit and packaging on pushes and pull requests, using the latest Node 24 patch. Successful runs retain the submission ZIP for 30 days. Open **Actions → Extension checks → a successful run → Artifacts** to download `container_proxy-1.1.2.zip`. Dependabot checks development tools and pinned Actions weekly.
 
 ## Changes and reporting
 
